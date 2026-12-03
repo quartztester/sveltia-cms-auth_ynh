@@ -1,10 +1,13 @@
 After installation, finish the wiring:
 
-1. Create (or edit) a GitHub OAuth app at
-   <https://github.com/settings/applications/new> and set its
-   **Authorization callback URL** to `https://YOUR_DOMAIN/callback`.
-   Copy the generated **Client ID** and **Client Secret** into this app's
-   settings panel (web admin, or `yunohost app config set sveltia_auth ...`).
+1. The GitHub OAuth app at
+   <https://github.com/settings/applications/new> must have its
+   **Authorization callback URL** set to `https://YOUR_DOMAIN/callback`.
+   The Client ID and Client Secret you gave at install time land in the
+   app settings and in the `GITHUB_CLIENT_SECRET` line of the env file in
+   the app's install directory (`yunohost app setting sveltia_auth
+   install_dir`). To change the secret later, edit that line and run
+   `systemctl restart sveltia_auth`.
 2. In your Sveltia/Decap CMS `config.yml`, point the GitHub backend at:
 
    ```yaml

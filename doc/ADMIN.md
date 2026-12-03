@@ -16,8 +16,13 @@ curl -s "http://127.0.0.1:$port/auth?provider=github&site_id=evil.example"
 Public requests first pass through YunoHost SSO (main permission defaults to
 admins); adjust access with `yunohost user permission update sveltia_auth.main`.
 
-Rotating the GitHub client secret from the CLI:
+Rotating the GitHub client secret: the secret lives only in the env file in
+the app's install directory (the config panel deliberately has no secret
+field — YunoHost 12 wipes password-type values from settings). Edit it there
+and restart:
 
 ```bash
-yunohost app config set sveltia_auth -a "github_client_secret=***"
+install_dir=$(yunohost app setting sveltia_auth install_dir)
+sudo editor "$install_dir/env"    # update GITHUB_CLIENT_SECRET
+systemctl restart sveltia_auth
 ```
