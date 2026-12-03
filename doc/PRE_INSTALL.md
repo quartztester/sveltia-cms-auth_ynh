@@ -5,4 +5,7 @@ other path.
 
 You will need a GitHub OAuth app (client ID + secret). Create one at
 <https://github.com/settings/applications/new> — see the post-install notes for
-the exact values to use.
+the exact values to use. It must be **your own** app, created fresh for this
+instance: do not reuse the client ID published by Sveltia's docs or by the
+upstream hosted demo, whose callback URL points at the demo worker and whose
+secret you cannot obtain.

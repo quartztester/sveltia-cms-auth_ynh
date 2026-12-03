@@ -14,9 +14,18 @@ Instead of pointing your CMS at a third-party-hosted authenticator, this package
 
 ## Requirements to use it
 
-1. A GitHub **OAuth app** whose *Authorization callback URL* is `https://your-auth-domain/callback`.
-2. Its client ID and secret, provided at install time (or later in the app's settings panel).
-3. In your CMS `config.yml`: `auth_endpoint: https://your-auth-domain/auth`.
+1. A GitHub **OAuth app of your own** whose *Authorization callback URL* is
+   `https://your-auth-domain/callback`. GitHub redirects back to this exact
+   registered URL after the sign-in, no matter which client started the flow
+   — a callback left pointing at the upstream hosted demo
+   (`sveltia-cms-auth.fzqaehpp.workers.dev`) will silently hand the
+   authorization code to that demo box instead of your server.
+2. Its client ID and secret, provided at install time; the client ID can be
+   changed later in the app's settings panel, the secret only by editing the
+   env file (see admin docs). Never reuse the demo worker's public client ID:
+   its secret is not yours and the flow cannot complete.
+3. In your CMS `config.yml`: `base_url: https://your-auth-domain` (or
+   `auth_endpoint: https://your-auth-domain/auth`).
 
 See the post-install notes for the exact steps.
 
