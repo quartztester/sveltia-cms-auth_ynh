@@ -1,5 +1,10 @@
 #!/bin/bash
 
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+# Keep this path for calling _common.sh inside the execution's context of backup and restore scripts
 source ../settings/scripts/_common.sh
 source /usr/share/yunohost/helpers
 
@@ -19,7 +24,6 @@ github_client_id=$(ynh_app_setting_get --key=github_client_id)
 # rendered env file is its persistent home; read it back from there.
 github_client_secret=$(sed -n 's/^GITHUB_CLIENT_SECRET=//p' "$install_dir/env" 2>/dev/null)
 : "${github_client_secret:?Missing GITHUB_CLIENT_SECRET in $install_dir/env}"
-ynh_nodejs_install
 render_app_configs
 chown -R "$app:$app" "$install_dir"
 
@@ -44,5 +48,9 @@ ynh_systemctl --service="$app" --action="start"
 wait_for_listen
 
 ynh_systemctl --service=nginx --action=reload
+
+#=================================================
+# END OF SCRIPT
+#=================================================
 
 ynh_script_progression "Restoration completed for $app"

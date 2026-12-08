@@ -12,3 +12,7 @@ test_format = 1.0
     args.site_hosts = "cms.example.org"
     args.github_client_id = "Iv1.0123456789abcdef"
     args.github_client_secret = "0123456789abcdef0123456789abcdef01234567"
+
+    # Upgrade test from the repo's own previous packaged version tag.
+    [default.test_upgrade_from.3436bc8a]
+    name = "0.0.0~ynh1"

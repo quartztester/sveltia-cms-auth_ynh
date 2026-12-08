@@ -1,5 +1,9 @@
 #!/bin/bash
 
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
 source _common.sh
 source /usr/share/yunohost/helpers
 
@@ -19,11 +23,10 @@ ynh_app_setting_set --key=site_hosts --value="$site_hosts"
 ynh_app_setting_set --key=github_client_id --value="$github_client_id"
 
 #=================================================
-# SETUP NODEJS AND SOURCE FILES
+# SETUP SOURCE FILES
 #=================================================
-ynh_script_progression "Setting up Node.js and source files..."
+ynh_script_progression "Setting up source files..."
 
-ynh_nodejs_install
 ynh_setup_source --dest_dir="$install_dir/src"
 install -D -m 0644 "$install_dir/src/src/index.js" "$install_dir/worker.js"
 rm -rf "$install_dir/src"
