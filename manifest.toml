@@ -64,6 +64,7 @@ ram.runtime = "50M"
     [resources.sources.main]
     url = "https://github.com/sveltia/sveltia-cms-auth/archive/33674be7ec77c1b771983650d979cae88160e093.tar.gz"
     sha256 = "3faedf665c95d63ba346da458f42920bd4de211e2ad3ecceac3f13c9ce5b2467"
+    autoupdate.strategy = "latest_github_commit"
 
     [resources.system_user]
 
